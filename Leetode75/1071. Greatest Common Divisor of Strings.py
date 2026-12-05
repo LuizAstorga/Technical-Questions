@@ -1,14 +1,15 @@
 class Solution:
     def gcdOfStrings(self, str1: str, str2: str) -> str:
-        largest_sub_string = []
-        i = 0
+        if str1 + str2 != str2 + str1:
+            return ""
 
-        while i < len(str1) and i < len(str2):
-            if str1[i] == str2[i]:
-                largest_sub_string.append(str1[i])
-            else:
-                break
-            
-            i += 1
-        
-        return ''.join(largest_sub_string)
+        a = len(str1)
+        b = len(str2)
+
+        while b != 0:
+            a, b = b, a % b
+
+        return str1[:a]
+
+
+print(Solution().gcdOfStrings("ABCABCABCABCABCABCABC", "ABCABC"))
